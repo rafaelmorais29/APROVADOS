@@ -1,0 +1,95 @@
+{
+  "environment": "Node 24.22.3 / loopback / SQLite de demonstração",
+  "results": [
+    {
+      "path": "/",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 1038,
+      "p50Ms": 6.28,
+      "p95Ms": 13.43,
+      "maxBurstMs": 23.47
+    },
+    {
+      "path": "/api/session",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 379,
+      "p50Ms": 2.84,
+      "p95Ms": 4.86,
+      "maxBurstMs": 13.88
+    },
+    {
+      "path": "/api/catalog",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 93766,
+      "p50Ms": 8.64,
+      "p95Ms": 10,
+      "maxBurstMs": 45.05
+    },
+    {
+      "path": "/api/dashboard",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 357,
+      "p50Ms": 2.91,
+      "p95Ms": 8.52,
+      "maxBurstMs": 11.96
+    },
+    {
+      "path": "/api/questions?subject=Matem%C3%A1tica",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 8720,
+      "p50Ms": 3.63,
+      "p95Ms": 5.29,
+      "maxBurstMs": 16.73
+    },
+    {
+      "path": "/api/adventure",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 35122,
+      "p50Ms": 14.45,
+      "p95Ms": 16.8,
+      "maxBurstMs": 79.09
+    },
+    {
+      "path": "/api/ranking",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 688,
+      "p50Ms": 2.67,
+      "p95Ms": 3.06,
+      "maxBurstMs": 12.08
+    },
+    {
+      "path": "/api/study-guide",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 492,
+      "p50Ms": 2.62,
+      "p95Ms": 3.11,
+      "maxBurstMs": 12.27
+    },
+    {
+      "path": "/assets/brand/aprovinho-estudo.webp",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 129846,
+      "p50Ms": 3.24,
+      "p95Ms": 3.71,
+      "maxBurstMs": 14.59
+    },
+    {
+      "path": "/assets/adventure/atlas.webp",
+      "ok": 18,
+      "attempts": 18,
+      "bytes": 759490,
+      "p50Ms": 8.08,
+      "p95Ms": 15.13,
+      "maxBurstMs": 36.81
+    }
+  ]
+}

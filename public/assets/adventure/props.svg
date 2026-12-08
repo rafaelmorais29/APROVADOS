@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff3ac"/><stop offset=".42" stop-color="#f6c556"/><stop offset="1" stop-color="#b56932"/></linearGradient>
+    <linearGradient id="jade" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#70f1c2"/><stop offset="1" stop-color="#187669"/></linearGradient>
+    <linearGradient id="stone" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#bac3be"/><stop offset="1" stop-color="#576d6b"/></linearGradient>
+  </defs>
+  <symbol id="stone-node" viewBox="0 0 100 100">
+    <ellipse cx="49" cy="85" rx="36" ry="9" fill="#102e26" opacity=".38"/>
+    <path d="M15 64 24 40 42 32 67 33 83 48 87 69 72 84 39 87 20 78Z" fill="#52635d" stroke="#283d34" stroke-width="4"/>
+    <path d="M17 64 29 43 47 36 69 37 82 51 84 62 71 74 37 77 22 70Z" fill="#899b8e"/>
+    <path d="m21 63 13 3 13-29-15 7Zm43-23 13 10 5 11-11 6Z" fill="#b3bfa9" opacity=".7"/>
+    <path d="M35 69 28 58 34 47 53 41 68 49 72 61 62 69Z" fill="#3e5650" stroke="#b3bda6" stroke-width="2"/>
+    <path d="m18 74 13 3 5 6 19 2-18 2-17-8Zm58-38 10 5 1 10-8-12Z" fill="#7aa979"/>
+  </symbol>
+  <symbol id="waystone" viewBox="0 0 100 100">
+    <ellipse cx="49" cy="87" rx="38" ry="9" fill="#153926" opacity=".43"/>
+    <path d="M16 73 23 55 42 47 69 47 86 60 88 74 73 86 35 87Z" fill="#7f652d" stroke="#493d23" stroke-width="4"/>
+    <path d="M18 70 26 55 44 49 72 50 85 63 77 73 37 79Z" fill="#e9bb66"/>
+    <path d="M26 62 31 46 30 28 38 17 57 12 72 20 78 36 74 61 62 72 39 70Z" fill="url(#gold)" stroke="#905b35" stroke-width="4"/>
+    <path d="m33 31 9-11 17-3 11 6 4 14-6 21-9 7-18-1-9-12Z" fill="url(#jade)" stroke="#fff0ab" stroke-width="3"/>
+    <path d="M40 26q11-7 22-3M38 30l-2 12" stroke="#bcffdf" opacity=".63" stroke-width="2" fill="none"/>
+    <path d="m21 76 8 3 9 4-15-2ZM72 76l12-6-4 10-12 4Z" fill="#648646"/>
+  </symbol>
+  <symbol id="gate" viewBox="0 0 100 100">
+    <ellipse cx="51" cy="88" rx="44" ry="8" fill="#18251c" opacity=".53"/>
+    <path d="M8 83 11 40 17 39 19 29 25 29 25 37 33 37 35 43 38 21 44 20 44 13 49 13 49 20 55 20 55 13 62 13 62 24 66 43 72 39 72 31 79 31 82 38 88 37 92 85Z" fill="url(#stone)" stroke="#253b35" stroke-width="3"/>
+    <path d="M15 46h17l-3 36H11Zm58 0h13l4 36H73ZM39 28h24v14H38Z" fill="#c5c9a2" opacity=".56"/>
+    <path d="M27 83V61c0-13 11-23 22-23 15 0 24 11 24 24v21Z" fill="#59402d" stroke="#eabc74" stroke-width="4"/>
+    <path d="M33 84V63c0-10 8-18 17-18s17 9 17 18v21" fill="#263e38" stroke="#352f22" stroke-width="3"/>
+    <path d="M38 66v17m12-21v22m12-18v17m-26-6h29" stroke="#ad8962" stroke-width="2"/>
+    <path d="M18 30V9l15 7-15 6m63 8V9l14 7-14 6" fill="#a12f48" stroke="#ffd37c" stroke-width="1.6"/>
+    <path d="m50 24 4 6 7 1-5 5 1 7-7-3-6 3 1-7-5-5 7-1Z" fill="#f0ba59"/>
+  </symbol>
+  <symbol id="portal" viewBox="0 0 100 100">
+    <ellipse cx="49" cy="85" rx="40" ry="10" fill="#142f27" opacity=".55"/>
+    <path d="M14 84 19 70 19 48Q18 18 49 11q29 2 32 30v30l9 12-15 8-47 2Z" fill="url(#stone)" stroke="#3b5f54" stroke-width="4"/>
+    <path d="M28 75V48q0-22 21-26 23 4 23 26v27Z" fill="#254250" stroke="#f5c47c" stroke-width="3"/>
+    <path d="M36 72V49q0-17 14-19 15 3 15 19v23Z" fill="#327a78"/>
+    <path d="M37 62q24 5 21-13-3-15-14-5-9 11 8 13m-10-18q-5-1-5 5m23 19-11 6" fill="none" stroke="#a3fbe5" stroke-width="2"/>
+    <path d="m22 56 6-4-2 21-7 8m55-34 7 5-2 21 6 6M42 16l7-5 10 5-9 6Z" fill="#e6b372"/>
+  </symbol>
+  <symbol id="treasure" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="82" rx="37" ry="9" fill="#243825" opacity=".49"/>
+    <path d="m15 48 8-16 44-8 17 10 4 27-9 17-48 6-16-12Z" fill="#96532d" stroke="#512b29" stroke-width="4"/>
+    <path d="m16 49 54-10 17 12-51 11Zm17 12 1 22 45-7 8-15-10 7Z" fill="#d69847"/>
+    <path d="m25 36 13 11 1 35m27-54 12 10 1 34M16 54l18 10 51-10" fill="none" stroke="#ffe09a" stroke-width="5"/>
+    <path d="m51 54 12-2 2 14-13 3Z" fill="#794538" stroke="#ffce70" stroke-width="3"/>
+    <path d="M57 58v5" stroke="#ffefbb" stroke-width="3"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 1 3.3 6.9 7.7 1-5.6 5.4L19 22l-7-3.7L5 22l1.5-7.7L1 9l7.7-1Z" fill="url(#gold)" stroke="#694022" stroke-width="1.3"/></symbol>
+</svg>

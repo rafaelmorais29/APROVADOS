@@ -1,0 +1,35 @@
+✔ Fase 1: cadastro, e-mail, perfil, catálogo, treino e persistência (1929.009ms)
+✔ Administração publica questões e protege rascunhos (1392.2747ms)
+✔ Modo Banca, simulados e sobrevivência corrigem no servidor (315.1232ms)
+✔ Raio-X, revisões, Caminho até a Posse e anotações persistem por conta (1069.1392ms)
+✔ A jornada mostra os doze marcos antes de salvar o primeiro objetivo (386.9694ms)
+✔ Identidade visual usa SVG local e separa a landing do painel com dados reais (308.2037ms)
+✔ Aventura persiste vitórias, derrota, estrelas, medalha, fases e descoberta por conta (1562.3867ms)
+✔ Batalha 1×1 sincroniza jogadores, controla o tempo e registra o resultado (352.3558ms)
+✔ Roleta sincroniza a categoria e o relógio e preserva a correção antes da rodada seguinte (503.9391ms)
+✔ Feed, moderação e Arena respeitam amizades, bloqueios e inscrições (885.5784ms)
+✔ Recompensas não duplicam e o tutor exige referências e revisão humana (637.2467ms)
+✔ Dois cadastros reais de teste concluem o fluxo social, duelo, XP, feed e mascote (1856.6447ms)
+✔ Sala de três jogadores, grupo privado, desafio com prazo e temporada preservam permissões e resultados (590.2892ms)
+✔ Treino contra IA persiste configurações, corrige no servidor e limita o XP da revanche (428.3042ms)
+✔ Gabaritos registram preliminar, alteração, múltiplas respostas e anulação com histórico (606.4285ms)
+✔ Missões, campanhas, dicas e frequência do Nimbo usam o progresso persistido (351.8355ms)
+✔ Preferências, calendário, histórico e caderno persistem por conta (317.5059ms)
+✔ Simulado navega fora de ordem, guarda marcações e aplica filtros e históricos (275.2701ms)
+✔ Intensivão percorre etapas com resultados reais e impede acesso de outra conta (391.4401ms)
+✔ Caderno competitivo usa o mesmo sorteio, protege a correção e respeita o código (291.8124ms)
+✔ Perfis da IA aplicam regras próprias e o torneio individual retoma a chave (285.388ms)
+✔ Grupo edita a meta e compartilha um relógio de estudo só com integrantes (261.9756ms)
+✔ Todos os 14 formatos da Arena contra IA começam, registram respostas e encerram (3000.4166ms)
+✔ A central inicia todos os desafios disponíveis e sinaliza os filtros sem questões suficientes (506.2608ms)
+✔ QA: recarga recupera imediatamente o rascunho privado e sincroniza sob a conta correta (6.3109ms)
+✔ QA: edição nova espera a gravação em curso e só a última limpa o rascunho (1.0473ms)
+✔ QA: banco publicado íntegro e anotação persiste após reinício da aplicação (533.0919ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19111.7421

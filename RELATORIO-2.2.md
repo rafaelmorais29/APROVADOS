@@ -1,0 +1,26 @@
+# APROVADOS 2.2
+
+## Alterações na plataforma
+
+A auditoria identificou serviços existentes para sessões de estudo, partidas multiplayer, histórico de respostas, carteira, publicação editorial e personalização do Nimbo. A expansão usa esses serviços e acrescenta a migração `015_arena_ai_keys.sql` para armazenar configurações de partidas, versões de gabaritos, correções de tentativas, referências de provas e frequência das mensagens.
+
+- **Treino contra IA.** Ico, Luma, Ravi, Maia e Atlas têm ritmos, personalidades, desempenho e afinidades diferentes. O servidor usa a mesma seleção de questões e as mesmas regras de correção para ambos os lados. O histórico reúne classificação, respostas, assuntos para rever e opção de revanche. A configuração automática usa o desempenho recente quando há dados suficientes.
+- **Desafios e campanhas.** A central inclui atividades rápidas, temáticas e de resistência, incluindo escalada de dificuldade, desafio surpresa e maratona. A disponibilidade acompanha o número de questões elegíveis. Há missões diárias, semanais, mensais, permanentes e secretas. As seis campanhas liberam recompensas por etapa. O evento temático semanal tem prazo e classificação próprios e usa uma missão semanal para o resgate.
+- **Gabaritos.** O editor pode registrar publicação preliminar, definitiva, alteração por recurso, respostas múltiplas e anulação. Cada versão guarda motivo, fonte, data de referência e autoria do comentário. Uma explicação de IA pendente de revisão recebe identificação própria e mantém o gabarito vigente. As tentativas guardam a correção aplicada, e partidas e sessões iniciadas mantêm o conjunto de respostas aceitas da abertura.
+- **Nimbo e Professor IA.** O painel flutuante comprova prioridades com acertos, erros, dificuldade, recência e tamanho da amostra. Abaixo da evidência mínima, sugere uma sessão diagnóstica. O estudante pode escolher frequência, silenciar ou minimizar o painel. As dicas antes da resposta preservam o gabarito. Com um provedor configurado, o painel usa o tutor e envia indicadores agregados apenas mediante opção do estudante.
+- **Economia.** Uma vitória elegível contra um adversário de nível intermediário ou maior, em partida de pelo menos cinco questões e com aproveitamento mínimo de 60%, rende até 15 XP e cinco moedas por dia. Missões e campanhas usam resgates idempotentes. As moedas continuam servindo para personalização cosmética.
+
+## Banco de questões e fontes
+
+O banco local tem **125 questões autorais publicadas**, das quais 15 foram adicionadas nesta expansão. Há **20 gabaritos versionados e detalhados**, incluindo cinco questões anteriores. As demais questões conservam a explicação editorial já cadastrada. Os campos de órgão, cargo, fonte e referência temporal aparecem conforme o preenchimento de cada questão.
+
+O catálogo tem **sete referências públicas**. A pesquisa confirmou caderno e gabaritos preliminar e definitivo do IBGE. Também foram cadastrados os portais da Câmara dos Deputados, Senado e Vunesp e a publicação de regras da Polícia Federal. Foram incorporados **zero enunciados oficiais jogáveis**. A autorização de reprodução dessas fontes segue pendente, e o catálogo aponta diretamente para as publicações das bancas. [Arquivo FGV do IBGE](https://conhecimento.fgv.br/concursos/ibge/nivelmedio) · [Preliminar do IBGE](https://conhecimento.fgv.br/sites/default/files/concursos/ibge/ibge_tecnico_gabarito_preliminar.pdf) · [Definitivo do IBGE](https://conhecimento.fgv.br/sites/default/files/concursos/ibge/ibge_tecnico_gabarito_definitivo.pdf) · [Câmara](https://www.cebraspe.org.br/concursos/cd_25_ns) · [Senado](https://conhecimento.fgv.br/concursos/senado11) · [Vunesp](https://www.vunesp.com.br/?b=GABARITO) · [Polícia Federal](https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/Ed_1_PF_25_Abertura.html)
+
+## Verificação e dependências
+
+- `node --test` executou 12 testes de integração com 12 aprovações e zero falhas. A execução incluiu verificação de PDF com `pypdf` e conversa com um provedor descartável de teste. A suíte cobre o fluxo social existente, a simulação dos perfis de IA, correção e histórico, limite de recompensa, missões, gabaritos e preferências persistidas.
+- No navegador, o painel apresentou a próxima sessão, o Nimbo abriu, gerou um plano e minimizou, e uma partida contra Luma aceitou a resposta da primeira rodada. O catálogo exibiu os documentos oficiais. As larguras configuradas de 390, 1024 e 1440 px passaram na checagem de rolagem horizontal, e o console ficou sem erros durante o fluxo observado.
+- A migração foi aplicada ao banco local após gerar um backup. O SQLite confirmou a integridade do banco e das chaves estrangeiras.
+- O tutor conversacional depende de `TUTOR_API_URL`, `TUTOR_API_KEY` e `TUTOR_MODEL`. O ambiente local oferece as recomendações e dicas sem esse provedor. O serviço externo de IA, SMTP e o conjunto Docker/PostgreSQL/Redis ainda precisam de homologação no ambiente de destino. A classificação temática abrange a semana vigente. A ampliação editorial das explicações e a incorporação de questões oficiais licenciadas seguem abertas.
+
+O [README](README.md) descreve a operação local e a configuração. O [contrato da API](API.md) detalha os recursos adicionais.

@@ -1,0 +1,338 @@
+[
+  {
+    "route": "/politicas.html",
+    "controls": 1,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Termos de uso e privacidade"
+  },
+  {
+    "route": "admin",
+    "controls": 1,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Acesso restrito"
+  },
+  {
+    "route": "arena[/:id]",
+    "controls": 10,
+    "extraWidth": 0,
+    "forms": 2,
+    "heading": "Torneios e convites"
+  },
+  {
+    "route": "atividades",
+    "controls": 11,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Central de atividades"
+  },
+  {
+    "route": "banca",
+    "controls": 12,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Modo Banca"
+  },
+  {
+    "route": "batalha",
+    "controls": 6,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Entre na disputa"
+  },
+  {
+    "route": "biblioteca",
+    "controls": 7,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Biblioteca do concurseiro"
+  },
+  {
+    "route": "cadastro",
+    "controls": 9,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Sua próxima conquista começa aqui."
+  },
+  {
+    "route": "caderno[/:id]",
+    "controls": 6,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Caderno de erros"
+  },
+  {
+    "route": "calendario",
+    "controls": 5,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Calendário do concurseiro"
+  },
+  {
+    "route": "caminho[/:id]",
+    "controls": 55,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Jornada até a Posse"
+  },
+  {
+    "route": "campanhas",
+    "controls": 15,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Campanhas"
+  },
+  {
+    "route": "central-desafios",
+    "controls": 28,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Central de desafios"
+  },
+  {
+    "route": "comunidade",
+    "controls": 16,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Comunidade"
+  },
+  {
+    "route": "concursos",
+    "controls": 8,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Concursos e carreiras"
+  },
+  {
+    "route": "configuracoes",
+    "controls": 8,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Configurações"
+  },
+  {
+    "route": "desafios",
+    "controls": 36,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Desafios e ligas"
+  },
+  {
+    "route": "desafios-amigos",
+    "controls": 19,
+    "extraWidth": 0,
+    "forms": 2,
+    "heading": "Desafios entre amigos"
+  },
+  {
+    "route": "desempenho",
+    "controls": 4,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Meu desempenho"
+  },
+  {
+    "route": "entrar",
+    "controls": 5,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Sua próxima conquista começa aqui."
+  },
+  {
+    "route": "estudar",
+    "controls": 12,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Seu espaço de estudo"
+  },
+  {
+    "route": "feed",
+    "controls": 12,
+    "extraWidth": 0,
+    "forms": 2,
+    "heading": "Feed e pessoas"
+  },
+  {
+    "route": "fontes",
+    "controls": 4,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Fontes de provas"
+  },
+  {
+    "route": "gabaritos",
+    "controls": 40,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Provas e gabaritos"
+  },
+  {
+    "route": "historico",
+    "controls": 10,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Histórico"
+  },
+  {
+    "route": "inicio",
+    "controls": 18,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Olá, Visitante"
+  },
+  {
+    "route": "intensivao[/:id]",
+    "controls": 9,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Intensivão APROVADOS"
+  },
+  {
+    "route": "jogar",
+    "controls": 17,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Escolha seu desafio"
+  },
+  {
+    "route": "mascote",
+    "controls": 1,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Oficina do Aprovinho"
+  },
+  {
+    "route": "missoes",
+    "controls": 25,
+    "extraWidth": 66,
+    "forms": 0,
+    "heading": "Missões"
+  },
+  {
+    "route": "moderacao",
+    "controls": 1,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Acesso restrito"
+  },
+  {
+    "route": "notificacoes",
+    "controls": 11,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Central de atividades"
+  },
+  {
+    "route": "onboarding",
+    "controls": 152,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Personalize sua jornada"
+  },
+  {
+    "route": "perfil",
+    "controls": 152,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Meu perfil"
+  },
+  {
+    "route": "privacidade",
+    "controls": 6,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Privacidade"
+  },
+  {
+    "route": "raiox[/:id]",
+    "controls": 17,
+    "extraWidth": 0,
+    "forms": 2,
+    "heading": "Raio-X do Edital"
+  },
+  {
+    "route": "ranking",
+    "controls": 10,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Ranking"
+  },
+  {
+    "route": "recuperar",
+    "controls": 3,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Sua próxima conquista começa aqui."
+  },
+  {
+    "route": "salas",
+    "controls": 10,
+    "extraWidth": 0,
+    "forms": 2,
+    "heading": "Salas multiplayer"
+  },
+  {
+    "route": "simulados",
+    "controls": 15,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Simulados"
+  },
+  {
+    "route": "sobrevivencia",
+    "controls": 3,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Sobrevivência"
+  },
+  {
+    "route": "temporadas",
+    "controls": 0,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Temporadas"
+  },
+  {
+    "route": "torneio-ia[/:id]",
+    "controls": 2,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Torneio individual"
+  },
+  {
+    "route": "treino",
+    "controls": 28,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Treino livre"
+  },
+  {
+    "route": "treino-ia",
+    "controls": 17,
+    "extraWidth": 0,
+    "forms": 1,
+    "heading": "Treino contra IA"
+  },
+  {
+    "route": "tutor",
+    "controls": 0,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Professor IA"
+  },
+  {
+    "route": "usuarios",
+    "controls": 1,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Acesso restrito"
+  },
+  {
+    "route": "vespera",
+    "controls": 6,
+    "extraWidth": 0,
+    "forms": 0,
+    "heading": "Revisão de véspera"
+  }
+]

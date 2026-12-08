@@ -1,0 +1,5356 @@
+{
+  "routes": [
+    "/politicas.html",
+    "admin",
+    "arena[/:id]",
+    "atividades",
+    "banca",
+    "batalha",
+    "biblioteca",
+    "cadastro",
+    "caderno[/:id]",
+    "calendario",
+    "caminho[/:id]",
+    "campanhas",
+    "carreira/:id",
+    "central-desafios",
+    "comunidade",
+    "concursos",
+    "configuracoes",
+    "confirmar-email",
+    "desafio/:id",
+    "desafios",
+    "desafios-amigos",
+    "desempenho",
+    "duelo/:id",
+    "editar-gabarito/:id",
+    "entrar",
+    "estudar",
+    "feed",
+    "fontes",
+    "gabarito/:id",
+    "gabaritos",
+    "grupo/:id",
+    "historico",
+    "inicio",
+    "intensivao[/:id]",
+    "jogador/:id",
+    "jogar",
+    "mascote",
+    "missoes",
+    "moderacao",
+    "notificacoes",
+    "nova-senha",
+    "onboarding",
+    "perfil",
+    "privacidade",
+    "raiox[/:id]",
+    "ranking",
+    "recuperar",
+    "sala/:id",
+    "salas",
+    "sessao/:id",
+    "simulados",
+    "sobrevivencia",
+    "temporadas",
+    "torneio-ia[/:id]",
+    "treino",
+    "treino-ia",
+    "tutor",
+    "usuarios",
+    "vespera"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/admin",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/content",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/content/export",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/content/preview-pdf",
+      "file": "studies.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/contests",
+      "file": "community.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/contests/:id",
+      "file": "community.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/questions/:id",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/questions/:id/key",
+      "file": "answer-keys.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/questions/import",
+      "file": "api.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/reports/:id",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "file": "community.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/users/:id",
+      "file": "community.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/adventure",
+      "file": "adventure.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/adventure/:world/discover",
+      "file": "adventure.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/adventure/:world/start",
+      "file": "adventure.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/arena",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena",
+      "file": "arena.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/arena/:id",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/:id/join",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/:id/play",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/:id/start",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/challenges",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/challenges/:id",
+      "file": "arena.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/arena/join-code",
+      "file": "arena.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments",
+      "file": "assessments.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments",
+      "file": "assessments.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/assessments/:id",
+      "file": "assessments.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments/:id/answer",
+      "file": "assessments.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/assessments/:id/draft",
+      "file": "assessments.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/assessments/:id/finish",
+      "file": "assessments.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/demo",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/resend",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/username",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/verify",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/battles",
+      "file": "battles.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/battles/:id",
+      "file": "battles.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/battles/:id/answer",
+      "file": "battles.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/battles/:id/leave",
+      "file": "battles.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/battles/:id/spin",
+      "file": "battles.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/battles/queue",
+      "file": "battles.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/battles/queue",
+      "file": "battles.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bot-cups",
+      "file": "bot-cups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/bot-cups",
+      "file": "bot-cups.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bot-cups/:id",
+      "file": "bot-cups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/bot-cups/:id/advance",
+      "file": "bot-cups.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bot-games",
+      "file": "battles.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/bot-games",
+      "file": "battles.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/calendar",
+      "file": "study-records.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/calendar",
+      "file": "study-records.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/calendar/:id",
+      "file": "study-records.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/campaigns",
+      "file": "missions.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/careers/:id",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/challenge-play",
+      "file": "missions.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/challenge-play/:id",
+      "file": "missions.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/challenges",
+      "file": "competition.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/challenges/:id/claim",
+      "file": "competition.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/content/references",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "file": "events.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events",
+      "file": "events.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events/:id",
+      "file": "events.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/events/:id",
+      "file": "events.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events/:id/play",
+      "file": "events.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/events/join",
+      "file": "events.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/exams",
+      "file": "answer-keys.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups",
+      "file": "community.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/:id",
+      "file": "groups.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/groups/:id",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/groups/:id/focus",
+      "file": "groups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/:id/focus",
+      "file": "groups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/:id/focus/:session/join",
+      "file": "groups.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/groups/:id/goal",
+      "file": "groups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/:id/invite",
+      "file": "groups.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/groups/:id/members/:target",
+      "file": "groups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/:id/messages",
+      "file": "groups.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/groups/:id/messages/:message",
+      "file": "groups.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/groups/:id/messages/:message/report",
+      "file": "groups.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history/activities",
+      "file": "study-records.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history/questions",
+      "file": "study-records.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intensive",
+      "file": "intensive.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intensive",
+      "file": "intensive.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/intensive/:id",
+      "file": "intensive.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/intensive/:id/advance",
+      "file": "intensive.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mascot",
+      "file": "mascot.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/mascot/equip/:slot",
+      "file": "mascot.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/mascot/preferences",
+      "file": "mascot.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mascot/shop/:id",
+      "file": "mascot.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "file": "connections.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/notifications/read",
+      "file": "connections.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/profile",
+      "file": "api.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/profile",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/questions",
+      "file": "api.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions/:id/answer",
+      "file": "api.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/questions/:id/favorite",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/questions/:id/key",
+      "file": "answer-keys.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questions/:id/report",
+      "file": "api.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ranking",
+      "file": "competition.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms",
+      "file": "rooms.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms",
+      "file": "rooms.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/rooms/:code",
+      "file": "rooms.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rooms/:code",
+      "file": "rooms.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms/:code/invite",
+      "file": "rooms.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms/:code/join",
+      "file": "rooms.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rooms/:code/start",
+      "file": "rooms.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seasons",
+      "file": "events.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "file": "api.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/settings",
+      "file": "study-records.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings",
+      "file": "study-records.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social",
+      "file": "community.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/links/:id",
+      "file": "community.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/moderation",
+      "file": "community.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/social/moderation/:id",
+      "file": "community.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/posts",
+      "file": "community.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/social/posts/:id",
+      "file": "community.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/posts/:id/comments",
+      "file": "community.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/posts/:id/like",
+      "file": "community.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/posts/:id/reaction",
+      "file": "community.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/posts/:id/report",
+      "file": "community.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/presence",
+      "file": "connections.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/privacy",
+      "file": "connections.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/social/privacy",
+      "file": "connections.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/social/profiles/:id",
+      "file": "connections.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/social/share",
+      "file": "community.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/goals",
+      "file": "studies.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/studies/goals",
+      "file": "studies.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/studies/goals/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/studies/notes/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/notices",
+      "file": "studies.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/studies/notices",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/notices/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/studies/notices/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/studies/notices/preview",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/notices/template",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/review",
+      "file": "studies.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/studies/review",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/studies/review/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/studies/review/:id",
+      "file": "studies.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/study-guide",
+      "file": "study-guide.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/study-guide/hint/:id",
+      "file": "study-guide.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/study-insights",
+      "file": "study-records.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tutor",
+      "file": "tutor.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/ask",
+      "file": "tutor.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/draft",
+      "file": "tutor.js"
+    }
+  ],
+  "migrations": [
+    "001_foundation.sql",
+    "002_profile_contests.sql",
+    "003_accounts.sql",
+    "004_content.sql",
+    "005_assessments.sql",
+    "006_studies.sql",
+    "007_battles.sql",
+    "008_community.sql",
+    "009_rewards.sql",
+    "010_arena.sql",
+    "011_social_profiles.sql",
+    "012_multiplayer.sql",
+    "013_mascot.sql",
+    "014_events_groups.sql",
+    "015_arena_ai_keys.sql",
+    "016_battle_presentation.sql",
+    "017_study_workspace.sql",
+    "018_event_workspaces.sql",
+    "019_notice_details.sql",
+    "020_adventure.sql",
+    "021_adventure_activities.sql"
+  ],
+  "tables": [
+    {
+      "name": "activity_notifications",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "actor_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "category",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "path",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "event_key",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "read_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "actor_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "notifications_user_time"
+      ]
+    },
+    {
+      "name": "adventure_discoveries",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "world",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "found_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "adventure_rewards",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "world",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "stage",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "coins",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "earned_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "adventure_runs",
+      "columns": [
+        {
+          "name": "assessment_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "goal_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "world",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stage",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "pass_rate",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "coins",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stars",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "best_rate",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "assessments",
+          "source": "assessment_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "adventure_runs_player"
+      ]
+    },
+    {
+      "name": "adventure_special_runs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "goal_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "world",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stage",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "pass_rate",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "coins",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stars",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "best_rate",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "intensive_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "intensive_sessions",
+          "source": "intensive_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "adventure_special_player"
+      ]
+    },
+    {
+      "name": "answer_details",
+      "columns": [
+        {
+          "name": "attempt",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "context",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "activity_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "duration_ms",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "answers",
+          "source": "attempt",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "answer_key_receipts",
+      "columns": [
+        {
+          "name": "attempt",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "answers",
+          "source": "attempt",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "answer_key_versions",
+      "columns": [
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "accepted",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "alternatives",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "steps",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "provenance",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reference_date",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "editor",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "editor",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "answers",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "selection",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "correct",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "answers_question_progress",
+        "answers_user",
+        "answers_user_activity_date"
+      ]
+    },
+    {
+      "name": "assessments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "mode",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "penalty",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "items",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "responses",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "start_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "due_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "item_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "finish_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "grade",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "correct",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "activity_title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "assessments_user_mode"
+      ]
+    },
+    {
+      "name": "audit_log",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "actor",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "action",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "target",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "actor",
+          "column": "id",
+          "on_delete": "SET NULL"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "battle_lock",
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 1
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "battle_players",
+      "columns": [
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "seen_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "left_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "eliminated",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "place",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "tied",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "score",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "unlocks",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "battle_players_user"
+      ]
+    },
+    {
+      "name": "battle_queue",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "requested_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "seen_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "mode",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "battle_rewards",
+      "columns": [
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reward_day",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "opponents",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "battle_rounds",
+      "columns": [
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "round",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "selection",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "correct",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "points",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "elapsed_ms",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "battles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "player_a",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "player_b",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "items",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "round",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "closes_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "finished_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "mode",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "finish_reason",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "round_ms",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "config",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "bot_seed",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "arena_phase",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "player_b",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "player_a",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "battle_player_a",
+        "battle_player_b"
+      ]
+    },
+    {
+      "name": "bot_cup_matches",
+      "columns": [
+        {
+          "name": "cup_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "stage",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "bot_cups",
+          "source": "cup_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "bot_cups",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stage",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "bot_cups_owner"
+      ]
+    },
+    {
+      "name": "calendar_entries",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "date",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "calendar_entries_owner_date"
+      ]
+    },
+    {
+      "name": "careers",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "icon",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "color",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subjects",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "challenge_claims",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "code",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "period",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "coins",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "claimed_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "competitive_seasons",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "starts_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "ends_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "closed_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "content_references",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "url",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "license",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "contests",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "career",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "positions",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "careers",
+          "source": "career",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "earned_achievements",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "code",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "icon",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "earned_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "email_tokens",
+      "columns": [
+        {
+          "name": "token",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "expires_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "email_tokens_user"
+      ]
+    },
+    {
+      "name": "event_members",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "joined_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "score",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "place",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "study_events",
+          "source": "event_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "event_members_user"
+      ]
+    },
+    {
+      "name": "event_workbook_entries",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "assessment_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "released",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "assessments",
+          "source": "assessment_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "event_workspaces",
+          "source": "event_id",
+          "column": "event_id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "event_workspaces",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "code",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "settings",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "snapshot",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "study_events",
+          "source": "event_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "exam_documents",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "organization",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "url",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stage",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "rights",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "exam_drafts",
+      "columns": [
+        {
+          "name": "assessment_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "item",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "selection",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "marked",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "duration_ms",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "exam_workspace",
+          "source": "assessment_id",
+          "column": "assessment_id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "exam_workspace",
+      "columns": [
+        {
+          "name": "assessment_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "contest",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "current_item",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "assessments",
+          "source": "assessment_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "favorites",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "friendly_challenges",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "sender",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "recipient",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "phase",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "recipient",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "sender",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "friendly_recipient"
+      ]
+    },
+    {
+      "name": "goals",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "contest",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "notice_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "exam_date",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "hours",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "baseline",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "known",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "milestone",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "exam_taken",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "notices",
+          "source": "notice_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "contests",
+          "source": "contest",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "goals_owner"
+      ]
+    },
+    {
+      "name": "group_focus_members",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "joined_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "group_focus_sessions",
+          "source": "session_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "group_focus_sessions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "starts_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "ends_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "groups",
+          "source": "group_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "group_focus_latest"
+      ]
+    },
+    {
+      "name": "group_members",
+      "columns": [
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "role",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "joined_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "groups",
+          "source": "group_id",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "group_messages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "groups",
+          "source": "group_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "group_messages_feed"
+      ]
+    },
+    {
+      "name": "group_reports",
+      "columns": [
+        {
+          "name": "message_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "group_messages",
+          "source": "message_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "group_requests",
+      "columns": [
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "requested_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "groups",
+          "source": "group_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "groups",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "career",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "specialty",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "specialty_value",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "owner",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "visibility",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "emblem",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "weekly_goal",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "owner",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "careers",
+          "source": "career",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "intensive_sessions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "settings",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stage",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "finished_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "intensive_sessions_owner_date"
+      ]
+    },
+    {
+      "name": "intensive_steps",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "stage",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "assessment_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "assessments",
+          "source": "assessment_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "intensive_sessions",
+          "source": "session_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "mascot_equipped",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "slot",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "item",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "mascot_inventory",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "item",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "cost",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "acquired_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "mascot_profiles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "equipped",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "muted",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "frequency",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "migrations",
+      "columns": [
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    },
+    {
+      "name": "multiplayer_rooms",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "code",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "host",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "mode",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "host",
+          "column": "id",
+          "on_delete": "SET NULL"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "notice_versions",
+      "columns": [
+        {
+          "name": "notice_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "version",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "organization",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "contest",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "exam_date",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "syllabus",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "origin",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "source_hash",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "saved_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "evaluation",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "requirements",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "contests",
+          "source": "contest",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "notices",
+          "source": "notice_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "notices",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "current_version",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "notices_owner"
+      ]
+    },
+    {
+      "name": "primary_goals",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "goal_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "goals",
+          "source": "goal_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "question_review_state",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "mastered_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "questions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "prompt",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "alternatives",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "solution",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "topic",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subtopic",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "contest",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "difficulty",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "source",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "origin",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reference",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "fingerprint",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "license",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reviewed_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "style_board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "key_state",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "organization",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "position",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reference_date",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "contests",
+          "source": "contest",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        }
+      ],
+      "indexes": [
+        "questions_board",
+        "questions_catalog",
+        "questions_contest",
+        "questions_key_filters",
+        "questions_org_position",
+        "questions_style",
+        "questions_unique_fingerprint"
+      ]
+    },
+    {
+      "name": "reports",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "review_marks",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "topic",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "reviewed_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "room_members",
+      "columns": [
+        {
+          "name": "room_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "joined_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "multiplayer_rooms",
+          "source": "room_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "room_members_user"
+      ]
+    },
+    {
+      "name": "season_awards",
+      "columns": [
+        {
+          "name": "season",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "place",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "score",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "league",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "coins",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "awarded_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "sessions",
+      "columns": [
+        {
+          "name": "token",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "expires_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "sessions_single_account",
+        "sessions_user"
+      ]
+    },
+    {
+      "name": "social_comments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "post_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "social_posts",
+          "source": "post_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "social_comments_post"
+      ]
+    },
+    {
+      "name": "social_likes",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "social_posts",
+          "source": "post_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "social_links",
+      "columns": [
+        {
+          "name": "sender",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "recipient",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "recipient",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "users",
+          "source": "sender",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "social_posts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "milestone",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "audience",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "social_posts_cursor",
+        "social_posts_recent"
+      ]
+    },
+    {
+      "name": "social_reactions",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "emoji",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "social_posts",
+          "source": "post_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "social_reports",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "post_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "social_posts",
+          "source": "post_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "study_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "owner",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "metric",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "board",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "group_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "starts_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "ends_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "settled_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "groups",
+          "source": "group_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "owner",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "study_notes",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "question_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "updated_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "questions",
+          "source": "question_id",
+          "column": "id",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "tournament_fixtures",
+      "columns": [
+        {
+          "name": "tournament_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "round",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "slot",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 3
+        },
+        {
+          "name": "a",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "b",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "battle_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "winner",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "resolved",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "winner",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "battles",
+          "source": "battle_id",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "b",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "users",
+          "source": "a",
+          "column": "id",
+          "on_delete": "SET NULL"
+        },
+        {
+          "target": "tournaments",
+          "source": "tournament_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "tournament_members",
+      "columns": [
+        {
+          "name": "tournament_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 1
+        },
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 2
+        },
+        {
+          "name": "joined_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        },
+        {
+          "target": "tournaments",
+          "source": "tournament_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": [
+        "tournament_members_user"
+      ]
+    },
+    {
+      "name": "tournaments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "host",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subject",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "career",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "scope",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "code",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "phase",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "round",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "host",
+          "column": "id",
+          "on_delete": "SET NULL"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "user_settings",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "theme",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "journey",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "target": "users",
+          "source": "user_id",
+          "column": "id",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "users",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "username",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "email",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "password",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "bio",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "career",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "contest",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "subjects",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "experience",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "avatar",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "role",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "verified",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "demo",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "xp",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "created_at",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "target_contests",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "policy_version",
+          "type": "TEXT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "accepted_at",
+          "type": "BIGINT",
+          "required": 0,
+          "pk": 0
+        },
+        {
+          "name": "onboarding_complete",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "suspended",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "region",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "profile_access",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "presence_access",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "stats_access",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "ranking_visible",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "auto_share",
+          "type": "INTEGER",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "last_seen",
+          "type": "BIGINT",
+          "required": 1,
+          "pk": 0
+        },
+        {
+          "name": "notification_off",
+          "type": "TEXT",
+          "required": 1,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [],
+      "indexes": []
+    }
+  ],
+  "resources": [
+    {
+      "file": "app.js",
+      "forms": [
+        "delete-profile",
+        "report"
+      ],
+      "actions": [
+        "close-dialog",
+        "reload"
+      ],
+      "links": [
+        "entrar",
+        "inicio"
+      ],
+      "modalTitles": [
+        "Excluir conta?",
+        "Reportar questão",
+        "Sessão revisada"
+      ]
+    },
+    {
+      "file": "arena-presentation.js",
+      "forms": [
+        "battle-answer"
+      ],
+      "actions": [
+        "arena-settings",
+        "battle-hint",
+        "battle-quit",
+        "battle-rematch",
+        "battle-review",
+        "battle-spin",
+        "bot-rematch",
+        "share-result"
+      ],
+      "links": [
+        "batalha",
+        "torneio-ia/"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "arena.js",
+      "forms": [
+        "arena-code",
+        "create-tournament"
+      ],
+      "actions": [
+        "arena-join",
+        "arena-play",
+        "arena-refresh",
+        "arena-start",
+        "friendly-answer"
+      ],
+      "links": [
+        "arena",
+        "arena/",
+        "batalha",
+        "duelo/",
+        "feed"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "battle.js",
+      "forms": [
+        "arena-settings",
+        "battle-answer",
+        "battle-queue"
+      ],
+      "actions": [
+        "arena-settings",
+        "battle-quit-confirm",
+        "close-dialog",
+        "leave-battle"
+      ],
+      "links": [
+        "arena",
+        "duelo/",
+        "salas",
+        "treino-ia"
+      ],
+      "modalTitles": [
+        "Sair da partida?",
+        "Áudio e mascote"
+      ]
+    },
+    {
+      "file": "community.js",
+      "forms": [
+        "admin-contest",
+        "admin-user",
+        "admin-user-search",
+        "create-group",
+        "people-search",
+        "social-comment",
+        "social-post",
+        "tutor-ask"
+      ],
+      "actions": [
+        "claim-challenge",
+        "friendly-invite",
+        "moderation-close",
+        "open-challenges",
+        "social-like",
+        "social-link",
+        "social-open",
+        "social-react",
+        "social-remove",
+        "social-report"
+      ],
+      "links": [
+        "entrar",
+        "feed",
+        "jogador/",
+        "treino"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "expansion-controller.js",
+      "forms": [
+        "assessment-answer",
+        "import-questions",
+        "notice-preview",
+        "notice-save"
+      ],
+      "actions": [
+        "close-dialog",
+        "exam-submit",
+        "skip-assessment"
+      ],
+      "links": [],
+      "modalTitles": [
+        "Entregar simulado?"
+      ]
+    },
+    {
+      "file": "expansion.js",
+      "forms": [
+        "assessment-answer",
+        "exam-draft",
+        "goal",
+        "note",
+        "notice-preview",
+        "notice-save",
+        "review-filters",
+        "start-assessment"
+      ],
+      "actions": [
+        "arena-settings",
+        "exam-submit",
+        "finish-assessment",
+        "review-favorite",
+        "review-mastered",
+        "review-topic",
+        "share-result",
+        "skip-assessment"
+      ],
+      "links": [
+        "caderno/",
+        "desafios-amigos",
+        "intensivao/",
+        "jogar",
+        "raiox",
+        "raiox/",
+        "sessao/",
+        "simulados",
+        "treino"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "forms.js",
+      "forms": [
+        "admin-question",
+        "filters",
+        "import-questions",
+        "pdf-import",
+        "profile",
+        "tutor-draft"
+      ],
+      "actions": [
+        "answer",
+        "delete-profile",
+        "favorite",
+        "logout",
+        "next",
+        "nimbo-question-hint",
+        "product-sign-in",
+        "report",
+        "resend",
+        "resolve-report",
+        "select-answer"
+      ],
+      "links": [
+        "admin",
+        "cadastro",
+        "desempenho",
+        "editar-gabarito/",
+        "entrar",
+        "gabarito/",
+        "jogador/",
+        "jogar",
+        "mascote",
+        "moderacao",
+        "privacidade",
+        "recuperar",
+        "treino",
+        "usuarios"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "hub-controller.js",
+      "forms": [
+        "group-remove-message",
+        "group-report",
+        "share-result"
+      ],
+      "actions": [
+        "hub-enter"
+      ],
+      "links": [],
+      "modalTitles": [
+        "Compartilhar resultado",
+        "Denunciar mensagem",
+        "Link da sala",
+        "Remover mensagem?"
+      ]
+    },
+    {
+      "file": "learning.js",
+      "forms": [
+        "bot-start",
+        "exam-library",
+        "key-revise"
+      ],
+      "actions": [
+        "bot-random",
+        "challenge-launch",
+        "claim-challenge",
+        "learning-enter"
+      ],
+      "links": [
+        "cadastro",
+        "campanhas",
+        "central-desafios",
+        "duelo/",
+        "gabarito/",
+        "missoes",
+        "salas",
+        "torneio-ia",
+        "treino-ia"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "nimbo-float.js",
+      "forms": [
+        "nimbo-ask",
+        "nimbo-frequency",
+        "nimbo-plan"
+      ],
+      "actions": [
+        "nimbo-close",
+        "nimbo-dismiss",
+        "nimbo-hint",
+        "nimbo-toggle"
+      ],
+      "links": [],
+      "modalTitles": []
+    },
+    {
+      "file": "product.js",
+      "forms": [
+        "calendar-entry",
+        "cup-start",
+        "history-filter",
+        "intensive-start",
+        "product-settings"
+      ],
+      "actions": [
+        "calendar-remove",
+        "calendar-remove-confirm",
+        "cup-advance",
+        "intensive-advance",
+        "product-sign-in"
+      ],
+      "links": [
+        "caderno/",
+        "caminho/",
+        "duelo/",
+        "historico",
+        "intensivao/",
+        "sessao/",
+        "torneio-ia",
+        "torneio-ia/"
+      ],
+      "modalTitles": [
+        "Remover compromisso?"
+      ]
+    },
+    {
+      "file": "social-controller.js",
+      "forms": [
+        "import-questions",
+        "social-remove",
+        "social-report"
+      ],
+      "actions": [],
+      "links": [
+        "entrar"
+      ],
+      "modalTitles": [
+        "Denunciar publicação",
+        "Remover publicação?"
+      ]
+    },
+    {
+      "file": "social-events.js",
+      "forms": [
+        "event-code",
+        "event-create",
+        "group-focus",
+        "group-goal",
+        "group-invite",
+        "group-message"
+      ],
+      "actions": [
+        "event-answer",
+        "event-play",
+        "group-focus-join",
+        "group-focus-refresh",
+        "group-join-detail",
+        "group-member-action",
+        "group-remove-message",
+        "group-report"
+      ],
+      "links": [
+        "comunidade",
+        "desafio/",
+        "desafios-amigos",
+        "grupo/",
+        "jogador/",
+        "sessao/"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "social-hub.js",
+      "forms": [
+        "notification-prefs",
+        "privacy",
+        "room-code",
+        "room-create",
+        "room-invite"
+      ],
+      "actions": [
+        "activity-read",
+        "mascot-buy",
+        "mascot-equip",
+        "mascot-mute",
+        "room-copy",
+        "room-join",
+        "room-leave",
+        "room-start"
+      ],
+      "links": [
+        "batalha",
+        "duelo/",
+        "jogador/",
+        "salas"
+      ],
+      "modalTitles": []
+    },
+    {
+      "file": "views.js",
+      "forms": [
+        "ranking-filters"
+      ],
+      "actions": [],
+      "links": [
+        "arena",
+        "atividades",
+        "cadastro",
+        "caminho",
+        "central-desafios",
+        "concursos",
+        "configuracoes",
+        "desafios",
+        "desempenho",
+        "entrar",
+        "gabaritos",
+        "grupo/",
+        "historico",
+        "inicio",
+        "jogar",
+        "missoes",
+        "perfil",
+        "ranking",
+        "temporadas",
+        "treino"
+      ],
+      "modalTitles": []
+    }
+  ],
+  "notes": "Links, modais, ações e formulários literais. Variações condicionais e parâmetros são cobertos no relatório de rastreabilidade."
+}

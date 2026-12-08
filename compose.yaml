@@ -1,0 +1,55 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      APP_MODE: ${APP_MODE:-development}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      SEED_AUTHORIAL: ${SEED_AUTHORIAL:-false}
+      DATABASE_URL: postgres://aprovados:${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}@postgres:5432/aprovados
+      REDIS_URL: redis://redis:6379
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      TUTOR_API_URL: ${TUTOR_API_URL:-}
+      TUTOR_API_KEY: ${TUTOR_API_KEY:-}
+      TUTOR_MODEL: ${TUTOR_MODEL:-}
+      SEASON_DAYS: ${SEASON_DAYS:-0}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DATA_DIR: /home/node/.data
+    volumes:
+      - app_data:/home/node
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: aprovados
+      POSTGRES_USER: aprovados
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aprovados -d aprovados"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  app_data:
+  postgres_data:

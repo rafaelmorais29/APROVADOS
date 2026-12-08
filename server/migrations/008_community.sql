@@ -1,0 +1,32 @@
+ALTER TABLE users ADD COLUMN suspended INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN region TEXT NOT NULL DEFAULT '';
+ALTER TABLE groups ADD COLUMN specialty TEXT NOT NULL DEFAULT '';
+ALTER TABLE groups ADD COLUMN specialty_value TEXT NOT NULL DEFAULT '';
+ALTER TABLE groups ADD COLUMN scope INTEGER NOT NULL DEFAULT -1;
+CREATE TABLE IF NOT EXISTS social_links (
+  sender TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, recipient TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL, created_at BIGINT NOT NULL, PRIMARY KEY(sender,recipient,kind)
+);
+CREATE TABLE IF NOT EXISTS social_posts (
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL, milestone TEXT NOT NULL DEFAULT '', created_at BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS social_comments (
+  id TEXT PRIMARY KEY, post_id TEXT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, content TEXT NOT NULL, created_at BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS social_likes (
+  post_id TEXT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(post_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS social_reports (
+  id TEXT PRIMARY KEY, post_id TEXT NOT NULL REFERENCES social_posts(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, reason TEXT NOT NULL, created_at BIGINT NOT NULL,
+  UNIQUE (post_id,user_id)
+);
+CREATE TABLE IF NOT EXISTS audit_log (
+  id TEXT PRIMARY KEY, actor TEXT REFERENCES users(id) ON DELETE SET NULL, action TEXT NOT NULL,
+  target TEXT NOT NULL, created_at BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS social_posts_recent ON social_posts(created_at);
+CREATE INDEX IF NOT EXISTS social_comments_post ON social_comments(post_id,created_at);

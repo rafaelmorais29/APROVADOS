@@ -1,0 +1,137 @@
+[
+  {
+    "route": "inicio",
+    "width": 1920,
+    "height": 1080,
+    "client": 1905,
+    "scroll": 1905,
+    "theme": "dark",
+    "viewport": 1920
+  },
+  {
+    "route": "caminho?modo=mapa",
+    "width": 1920,
+    "height": 1080,
+    "client": 1905,
+    "scroll": 1905,
+    "theme": "dark",
+    "viewport": 1920
+  },
+  {
+    "route": "treino",
+    "width": 1920,
+    "height": 1080,
+    "client": 1905,
+    "scroll": 1905,
+    "theme": "dark",
+    "viewport": 1920
+  },
+  {
+    "route": "inicio",
+    "width": 1366,
+    "height": 768,
+    "client": 1351,
+    "scroll": 1351,
+    "theme": "dark",
+    "viewport": 1366
+  },
+  {
+    "route": "caminho?modo=mapa",
+    "width": 1366,
+    "height": 768,
+    "client": 1351,
+    "scroll": 1351,
+    "theme": "dark",
+    "viewport": 1366
+  },
+  {
+    "route": "treino",
+    "width": 1366,
+    "height": 768,
+    "client": 1351,
+    "scroll": 1351,
+    "theme": "dark",
+    "viewport": 1366
+  },
+  {
+    "route": "inicio",
+    "width": 820,
+    "height": 1024,
+    "client": 805,
+    "scroll": 805,
+    "theme": "dark",
+    "viewport": 820
+  },
+  {
+    "route": "caminho?modo=mapa",
+    "width": 820,
+    "height": 1024,
+    "client": 805,
+    "scroll": 805,
+    "theme": "dark",
+    "viewport": 820
+  },
+  {
+    "route": "treino",
+    "width": 820,
+    "height": 1024,
+    "client": 805,
+    "scroll": 805,
+    "theme": "dark",
+    "viewport": 820
+  },
+  {
+    "route": "inicio",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375,
+    "theme": "dark",
+    "viewport": 390
+  },
+  {
+    "route": "caminho?modo=mapa",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375,
+    "theme": "dark",
+    "viewport": 390
+  },
+  {
+    "route": "treino",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375,
+    "theme": "dark",
+    "viewport": 390
+  },
+  {
+    "route": "inicio",
+    "width": 360,
+    "height": 800,
+    "client": 345,
+    "scroll": 345,
+    "theme": "dark",
+    "viewport": 360
+  },
+  {
+    "route": "caminho?modo=mapa",
+    "width": 360,
+    "height": 800,
+    "client": 345,
+    "scroll": 345,
+    "theme": "dark",
+    "viewport": 360
+  },
+  {
+    "route": "treino",
+    "width": 360,
+    "height": 800,
+    "client": 345,
+    "scroll": 345,
+    "theme": "dark",
+    "viewport": 360
+  }
+]
