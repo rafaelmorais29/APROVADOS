@@ -380,16 +380,23 @@ test('Identidade visual usa SVG local e separa a landing do painel com dados rea
   state.dashboard=(await request('/api/dashboard')).body;
   state.ranking=(await request('/api/ranking')).body;
   const landing=home();
-  assert.match(landing,/class="dashboard dashboard-guest"/);
+  assert.match(landing,/class="dashboard dashboard-guest editorial-home"/);
   assert.match(landing,/href="#\/cadastro"/);
+  assert.match(landing,/href="#\/treino\?subject=L%C3%ADngua%20Portuguesa"/);
+  assert.match(landing,/href="#\/caminho\?modo=mapa"/);
   assert.doesNotMatch(landing,/Resumo do desempenho/);
   state.user=(await request('/api/auth/demo','POST')).body.user;
   state.dashboard=(await request('/api/dashboard')).body;
-  const dashboard=home();
+  const adventure=(await request('/api/adventure')).body;
+  const insights=(await request('/api/study-insights?days=30')).body;
+  const dashboard=home('', '', {adventure,insights});
   assert.match(dashboard,/Continuar jornada/);
+  assert.match(dashboard,/aria-label="Regiões conquistadas"/);
+  assert.ok(dashboard.includes('modo=mapa&mundo='+adventure.current));
+  assert.doesNotMatch(dashboard,/Tempo respondendo/);
   assert.match(dashboard,/Atividade de estudo/);
   assert.equal((dashboard.match(/<meter /g)??[]).length,state.dashboard.week.length);
-  for(const [asset,type] of [['manrope.woff2','font/woff2'],['ibm-plex-mono.woff2','font/woff2'],['aprovinho-estudo.webp','image/webp']]) {
+  for(const [asset,type] of [['manrope.woff2','font/woff2'],['ibm-plex-mono.woff2','font/woff2'],['aprovinho-estudo.webp','image/webp'],['aprovinho-jornada.webp','image/webp']]) {
     const response=await fetch(app.base+'/assets/brand/'+asset,{method:'HEAD'});
     assert.equal(response.status,200);
     assert.equal(response.headers.get('Content-Type'),type);

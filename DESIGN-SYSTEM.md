@@ -44,6 +44,11 @@ Os tokens estão em `public/design.css`. Os módulos de layout base, Arena, prod
 - Lucide 0.468.0 em `public/assets/brand/lucide-icons.js`, com a licença no mesmo diretório. [Lucide](https://lucide.dev/)
 - Manrope Variable e IBM Plex Mono, distribuídas por Fontsource 5.3.2, em `public/assets/brand` com as respectivas licenças. [Manrope](https://fontsource.org/fonts/manrope), [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono)
 - Monograma em `public/mark.svg` e peça principal em `public/assets/brand/aprovinho-estudo.webp`. A peça foi gerada com a ferramenta integrada usando a folha existente do Aprovinho como referência de identidade.
+- A landing e o painel inicial usam `public/home.css` e a ilustração `public/assets/brand/aprovinho-jornada.webp`. A landing também apresenta o atlas existente em `public/assets/adventure/atlas.webp`.
+
+### Prompt da ilustração da jornada
+
+> Editorial campaign illustration for the Brazilian study platform APROVADOS. Use the attached existing mascot illustration ONLY as identity reference: the exact same plum-purple owl with cream facial mask, amber eyes, navy study coat and brass badge. Paint an all-new scene in a wide landscape 3:2 frame that will occupy the right half of a web hero. The owl stands centered slightly to the right, studying an unfolded illustrated route map on an elegant walnut table, a brass compass and one book, with a tall sunlit archival university window in the background. Warm natural afternoon light, soft ivory plaster, a subtle sky blue shadow, deep ink blue coat and rich plum feathers, restrained amber accents. Tactile high-end collectible character illustration, modern editorial art direction, purposeful luxurious negative space around the face, legible when cropped to 4:3. No text, no logos, no interface, no typography, no humans.
 
 ### Prompt da peça principal
 

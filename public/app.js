@@ -89,10 +89,18 @@ async function render() {
     state.dashboard = data;
     state.dashboardOwner=state.user?.id;
     if (path === 'inicio') {
-      const [rank,mascot,spotlight] = await Promise.all([api('/ranking'),api('/mascot'),expansion.spotlight()]);
-      state.ranking = rank;
-      state.mascot = mascot;
-      html = home(spotlight,expansion.homeCards());
+      if (!state.user) html = home();
+      else {
+        const [rank,spotlight,adventure,insights,assessments,events] = await Promise.allSettled([
+          api('/ranking'),expansion.spotlight(),api('/adventure'),api('/study-insights?days=30'),
+          api('/assessments?mode=exam'),api('/events')
+        ]);
+        if (id !== renderId) return;
+        state.ranking = rank.value;
+        html = home(spotlight.value,expansion.homeCards(),{
+          adventure:adventure.value,insights:insights.value,assessments:assessments.value,events:events.value
+        });
+      }
     } else if (path === 'jogar') html = play(expansion.gameSpotlight());
     else if (path === 'concursos') html = contests();
     else if (path === 'desempenho') html = performance(await api('/study-insights?days='+encodeURIComponent(params.get('dias')??'30')));

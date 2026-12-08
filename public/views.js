@@ -74,6 +74,7 @@ export function shell(active, content) {
   const user = state.user;
   const activity = state.dashboard;
   const brand = '<a href="#/inicio" class="brand" aria-label="APROVADOS, início"><img src="/mark.svg" alt="" width="39" height="39"><span>APROVADOS<small>ARENA DE ESTUDOS</small></span></a>';
+  if (active === 'inicio') return homeShell(brand, content);
   return '<aside class="sidebar">' + brand + '<nav class="side-nav" aria-label="Principal">' +
     navSections.map(([label,ids])=>'<div class="nav-group"><p class="nav-label">'+label+'</p>'+navLinks(active,ids.map(id=>nav.find(row=>row[0]===id)))+
       (label==='Conta'?'<a href="#/desempenho"'+(active==='desempenho'?' class="active" aria-current="page"':'')+'>'+
@@ -93,6 +94,25 @@ export function shell(active, content) {
     '<details class="nav-more"><summary aria-label="Mais áreas">'+icon('more',20)+'<span>Mais</span></summary><div>'+
     navLinks(active,[...nav.slice(4),['desempenho','chart','Desempenho'],['configuracoes','settings','Configurações']])+'</div></details></nav>';
 }
+function homeShell(brand, content) {
+  const user = state.user;
+  const items = user
+    ? [['estudar','cap','Estudar'],['caminho','map','Jornada'],['arena','game','Arena'],['central-desafios','target','Desafios']]
+    : [['treino','book','Questões'],['caminho','map','Jornada'],['arena','game','Arena'],['concursos','bank','Concursos']];
+  const resources = user
+    ? [...items,...nav.filter(([route])=>!['inicio','caminho','estudar','central-desafios','batalha'].includes(route)),
+      ['desempenho','chart','Desempenho'],['atividades','bell','Atividades'],['configuracoes','settings','Configurações']]
+    : [...items,['entrar','user','Entrar'],['configuracoes','settings','Configurações']];
+  return '<div class="workspace editorial-workspace"><header class="editorial-header"><div class="editorial-header-inner">'+brand+
+    '<nav class="editorial-nav" aria-label="Principal">'+navLinks('inicio',items)+'</nav><div class="editorial-header-actions">'+
+    (user?'<a class="editorial-xp" href="#/desempenho">'+icon('zap',17)+'<span data-profile-xp>'+num(user.xp)+' XP</span></a>'+
+      '<a class="editorial-utility" href="#/atividades" aria-label="Central de atividades">'+icon('bell',19)+'</a>'+
+      '<a class="editorial-account" href="#/perfil" aria-label="Meu perfil">'+avatar(user)+'</a>':
+      '<a class="editorial-login" href="#/entrar">Entrar</a>'+link('cadastro','Criar conta','arrow','btn gold'))+
+    '<details class="editorial-menu"><summary aria-label="Abrir menu">'+icon('more',22)+'</summary>'+
+    '<nav aria-label="Todas as áreas">'+navLinks('inicio',resources)+'</nav></details></div></div></header>'+
+    '<main id="principal" tabindex="-1" class="content editorial-content">'+content+'</main></div>';
+}
 export function modeCards(limit = modes.length) {
   return '<div class="mode-grid">' + modes.slice(0,limit).map(([symbol,color,title,desc,route,cta]) =>
     '<a href="#/' + route + '" class="mode-card ' + color + '">' + badge(symbol,color,22) + '<div class="mode-description"><h3>' + title + '</h3><p>' + desc +
@@ -107,53 +127,147 @@ export function rankingList(data, limit = 4) {
     '<span class="rank-score">' + rankingScore(data,item) + '</span></li>').join('') + '</ol>' :
     empty('trophy','O ranking começa aqui','Responda questões para registrar seus primeiros pontos.');
 }
-export function home(recommendation = '',shortcuts = '') {
-  const user = state.user;
-  const stats = state.dashboard;
-  const name = user ? esc(user.name.split(' ')[0]) : '';
-  const xp = user?.xp ?? 0;
-  const career = state.catalog.careers.find(c => c.id === user?.career);
-  const contest = state.catalog.contests.find(item => item.id === user?.contest);
-  const cards = [
-    ['zap','violet','Experiência',num(xp) + ' XP','Nível ' + (user?.level ?? 1),progress(xp % 200,200,'violet')],
-    ['flame','amber','Sequência',stats.streak + (stats.streak === 1 ? ' dia' : ' dias'),'Estude todos os dias',''],
-    ['target','green','Aproveitamento',stats.accuracy === null ? '—' : stats.accuracy + '%',stats.correct + ' acertos registrados',''],
-    ['book','blue','Questões respondidas',num(stats.total),contest ? esc(contest.name.split(' · ')[0]) : career ? esc(career.name) : 'Todas as disciplinas','']
+const homeSubjects = [
+  ['Língua Portuguesa','Português','book','violet'],
+  ['Matemática','Matemática','chart','green'],
+  ['Raciocínio Lógico','Raciocínio Lógico','layers','orange'],
+  ['Informática','Informática','terminal','blue'],
+  ['Direito Constitucional','Direito Constitucional','scale','pink'],
+  ['Administração Pública','Administração Pública','bank','amber']
+];
+
+function subjectShelf(stats) {
+  const subjects=homeSubjects.filter(([name])=>state.catalog.subjects?.includes(name));
+  if (!subjects.length) return '';
+  return '<section class="editorial-panel editorial-subjects" aria-labelledby="home-subjects"><div class="editorial-section-head">'+
+    '<h2 id="home-subjects">Estude por disciplina</h2>'+link('treino','Ver banco de questões')+'</div><div class="editorial-subject-grid">'+
+    subjects.map(([name,label,glyph,color])=>{
+      const score=stats?.scores.find(item=>item.name===name);
+      const detail=stats?(score?num(score.total)+(score.total===1?' resposta':' respostas')+' · '+Math.round(100*score.correct/score.total)+'% de acertos':'Começar treino'):'Questões comentadas';
+      return '<a class="editorial-subject '+color+'" href="#/treino?subject='+encodeURIComponent(name)+'">'+
+        '<span class="editorial-subject-icon">'+icon(glyph,24)+'</span><strong>'+label+'</strong><small>'+detail+'</small></a>';
+    }).join('')+'</div></section>';
+}
+
+const journeyRoute=(adventure,world)=>'caminho'+(adventure?.goal?.id?'/'+encodeURIComponent(adventure.goal.id):'')+
+  '?modo=mapa'+(world?'&mundo='+encodeURIComponent(world):'');
+
+function journeyPreview(adventure) {
+  if (!adventure) return '';
+  const worlds=adventure.worlds.filter(world=>!world.secret);
+  const world=worlds.find(world=>world.id===adventure.current);
+  if (!world) return '';
+  const cleared=worlds.filter(item=>item.cleared).length;
+  const phase=world.stages.find(item=>item.id===adventure.next);
+  return '<a class="editorial-float editorial-map-progress" href="#/'+journeyRoute(adventure,world.id)+'">'+
+    '<span class="editorial-float-row">'+icon('flag',19)+'<strong>'+esc(world.name)+'</strong>'+icon('arrow',17)+'</span>'+
+    (phase?'<small>'+esc(phase.title)+'</small>':'')+
+    '<progress aria-label="Regiões conquistadas" value="'+cleared+'" max="'+worlds.length+'"></progress>'+
+    '<small>'+cleared+' de '+worlds.length+' regiões conquistadas</small></a>';
+}
+
+function editorialHero(user, goal, adventure) {
+  const personal=Boolean(user);
+  return '<section class="editorial-hero'+(personal?' editorial-hero--personal':'')+'"><div class="editorial-hero-copy">'+
+    '<p class="editorial-kicker">'+icon(personal?'target':'compass',18)+(personal?(goal?'Seu objetivo':'Painel de estudos'):'Preparação para concursos')+'</p>'+
+    (personal?'<h1>Olá, '+esc(user.name.trim().split(/\s+/)[0])+'.<br> <em>Vamos avançar?</em></h1>':
+      '<h1>Seu caminho<br> até a <em>posse.</em></h1>')+
+    '<p class="editorial-intro">'+(personal?(goal?'<strong>'+esc(goal)+'</strong>':'Escolha seu próximo treino ou retome a jornada de onde parou.'):
+      'Pratique com questões comentadas, faça simulados e avance por um mapa de desafios na preparação para o seu concurso.')+'</p>'+
+    '<div class="editorial-hero-actions">'+(personal?
+      link(journeyRoute(adventure,adventure?.current),'Continuar jornada','arrow','btn gold')+link('treino','Resolver questões','book','btn editorial-secondary'):
+      link('cadastro','Começar a estudar','arrow','btn gold')+link('jogar','Explorar modos','play','btn editorial-secondary'))+'</div></div>'+
+    '<div class="editorial-hero-media"><img src="/assets/brand/aprovinho-jornada.webp" width="1450" height="967" alt="Aprovinho estuda um mapa aberto sobre a mesa" fetchpriority="high">'+
+    (personal?journeyPreview(adventure):
+      '<a class="editorial-float editorial-guest-map" href="#/caminho?modo=mapa"><span class="editorial-float-row">'+icon('map',22)+
+      '<strong>Jornada até a Posse</strong>'+icon('arrow',17)+'</span><small>Conheça o mapa de fases e guardiões</small></a>')+'</div></section>';
+}
+
+function homeActivity() {
+  const items=[
+    ['arena','swords','Arena','Dispute duelos com amigos, outros jogadores ou a IA.','orange'],
+    ['simulados','exam','Simulados','Monte uma prova e receba a correção ao final.','blue'],
+    ['central-desafios','target','Desafios','Cumpra missões e acompanhe suas conquistas.','green'],
+    ['torneio-ia','trophy','Torneio contra IA','Dispute uma chave individual em etapas.','amber']
   ];
-  const hero='<section class="hero dashboard-hero"><div class="hero-copy"><p class="eyebrow">'+icon('compass',16)+
-    'Jornada até a Posse</p><'+(user?'h2':'h1')+'>'+(user?'Sua próxima<br><em>conquista.</em>':'Prepare-se para<br><em>ir mais longe.</em>')+'</'+(user?'h2':'h1')+'>'+
-    '<p>'+(user?'Retome sua trilha ou resolva uma questão agora.':'Estude para concursos com questões comentadas, simulados e desafios de verdade.')+
-    '</p><div class="hero-actions">'+(user?link('caminho','Continuar jornada','arrow','btn gold')+link('treino','Resolver questões','book','btn hero-secondary'):
-      link('cadastro','Criar conta','arrow','btn gold')+link('treino','Explorar questões','book','btn hero-secondary'))+'</div></div></section>';
-  const modesPanel='<section class="section-block dashboard-modes"><div class="section-head"><div><h2>Modos de estudo</h2></div>'+
-    link('jogar','Ver todos')+'</div>'+modeCards(3)+'</section>';
-  if(!user) return '<div class="dashboard dashboard-guest">'+hero+
-    '<nav class="landing-paths" aria-label="Explore o APROVADOS">'+[
-      ['caminho','map','Explore a jornada','Descubra os mundos e as fases.'],
-      ['concursos','bank','Encontre seu concurso','Veja carreiras e disciplinas.'],
-      ['treino-ia','bot','Desafie a IA','Pratique no ritmo da Arena.']
-    ].map(([route,symbol,title,copy])=>'<a href="#/'+route+'">'+badge(symbol,'blue')+
-      '<span><strong>'+title+'</strong><small>'+copy+'</small></span>'+icon('arrow',16)+'</a>').join('')+
-    '</nav><div class="dashboard-columns"><div>'+modesPanel+recommendation+'</div><aside>'+rankingCard()+'</aside></div>'+shortcuts+'</div>';
+  return '<section class="editorial-activities" aria-labelledby="home-activities"><div class="editorial-section-head">'+
+    '<h2 id="home-activities">Do treino à competição</h2>'+link('jogar','Ver todos os modos')+'</div><div class="editorial-activity-grid">'+
+    items.map(([route,glyph,title,copy,color])=>'<a class="editorial-activity '+color+'" href="#/'+route+'">'+
+      '<span class="editorial-subject-icon">'+icon(glyph,23)+'</span><span><strong>'+title+'</strong><small>'+copy+'</small></span>'+icon('arrow',18)+'</a>').join('')+
+    '</div></section>';
+}
+
+function publicHome() {
+  return '<div class="dashboard dashboard-guest editorial-home">'+editorialHero(null)+subjectShelf()+
+    '<section class="editorial-feature" aria-labelledby="home-atlas"><figure><img src="/assets/adventure/atlas.webp" alt="Atlas da Jornada até a Posse com florestas, montanhas e cidades ligadas por caminhos" loading="lazy" width="700" height="440"><figcaption>Arte do mapa da Jornada até a Posse</figcaption></figure>'+
+    '<div><p class="editorial-kicker">'+icon('map',17)+' Jornada até a Posse</p><h2 id="home-atlas">Cada fase é um passo a mais.</h2>'+
+    '<p>Defina o concurso que quer prestar e explore regiões temáticas. Resolva questões, enfrente guardiões e acompanhe quais etapas você já venceu.</p>'+
+    link('caminho?modo=mapa','Explorar o mapa','arrow','btn primary')+'</div></section>'+
+    homeActivity()+
+    '<section class="editorial-cta"><div><h2>Comece pelo seu próximo concurso.</h2><p>Crie sua conta para salvar o progresso e voltar de onde parou.</p></div>'+
+    link('cadastro','Criar minha conta','arrow','btn gold')+'</section>'+
+    '<footer class="editorial-footer"><span>APROVADOS · Lemos Code</span><a href="/politicas.html">Privacidade e termos</a></footer></div>';
+}
+
+function homeMetrics(user,stats,insights) {
+  const minutes=insights?.minutes;
+  const time=minutes===0?'&lt; 1 min':minutes>=60?num(Math.floor(minutes/60))+' h '+(minutes%60?num(minutes%60)+' min':''):num(minutes)+' min';
+  const cards=[
+    ['book','Respostas',num(stats.total),'Desde o início'],
+    ['target','Aproveitamento',stats.accuracy===null?'—':stats.accuracy+'%',num(stats.correct)+(stats.correct===1?' acerto':' acertos')],
+    ['zap','Experiência',num(user.xp)+' XP','Nível '+num(user.level)],
+    ['flame','Sequência',num(stats.streak)+(stats.streak===1?' dia':' dias'),'Dias consecutivos'],
+    ...(insights?.totalTimed>0?[['clock','Tempo respondendo',time,insights.limited?'Amostra de 30 dias':'Últimos 30 dias']]:[])
+  ];
+  return '<section class="editorial-metrics" aria-label="Resumo do desempenho">'+cards.map(([glyph,label,value,note])=>
+    '<a href="#/desempenho">'+icon(glyph,21)+'<span><small>'+label+'</small><strong>'+value+'</strong><small>'+note+'</small></span></a>').join('')+'</section>';
+}
+
+function resumeExam(assessments) {
+  const exam=assessments?.attempts.find(item=>!item.finish_at && Number(item.due_at)>Date.now());
+  if (!exam) return '';
+  const minutes=Math.max(1,Math.ceil((Number(exam.due_at)-Date.now())/60000));
+  return '<section class="panel editorial-next editorial-resume"><div><h2>Simulado em andamento</h2><p>'+
+    exam.answered+' de '+exam.total+' questões respondidas · Cerca de '+minutes+' min restantes</p>'+
+    '<progress aria-label="Questões respondidas no simulado" value="'+exam.answered+'" max="'+exam.total+'"></progress></div>'+
+    link('sessao/'+encodeURIComponent(exam.id),'Retomar simulado','play','btn primary')+'</section>';
+}
+
+function homeCommunity(data) {
+  if (!data) return '';
+  const friends=data.friends.slice(0,4);
+  const events=data.events.filter(event=>!event.settled_at&&Number(event.ends_at)>Date.now()).slice(0,3);
+  return '<section class="editorial-panel editorial-community"><div class="editorial-section-head"><h2>Comunidade</h2>'+
+    link('comunidade','Abrir comunidade','users')+'</div><div class="editorial-columns editorial-columns--balanced">'+
+    '<div><h3>Amigos</h3>'+(friends.length?'<ul>'+friends.map(friend=>'<li><a href="#/jogador/'+encodeURIComponent(friend.username)+'">'+
+      avatar(friend,'small')+'<strong>'+esc(friend.name)+'</strong></a></li>').join('')+'</ul>':
+      '<p>Convide amigos para estudar ou competir com você.</p>'+link('social','Encontrar amigos'))+'</div>'+
+    '<div><h3>Desafios compartilhados</h3>'+(events.length?'<ul>'+events.map(event=>'<li>'+link('evento/'+encodeURIComponent(event.id),esc(event.title))+'</li>').join('')+'</ul>':
+      '<p>Nenhum desafio compartilhado em aberto.</p>'+link('eventos','Ver desafios compartilhados'))+'</div></div></section>';
+}
+
+export function home(recommendation = '', shortcuts = '', {adventure,insights,assessments,events} = {}) {
+  const user=state.user;
+  if (!user) return publicHome();
+  const stats=state.dashboard;
+  const goal=adventure?.goal?.title ?? state.catalog.contests.find(item=>item.id===user.contest)?.name ??
+    state.catalog.careers.find(item=>item.id===user.career)?.name;
   const daily=stats.daily;
-  const focus='<section class="panel dashboard-focus"><div class="section-head"><div><p class="eyebrow">Meta de hoje</p><h2>Desafio diário</h2></div>'+
-    insignia('target')+'</div><p>Acerte '+daily.goal+' questões diferentes.</p><div class="focus-value"><strong>'+daily.current+
-    '</strong><span>/ '+daily.goal+' acertos</span></div><progress class="amber" aria-label="Acertos no desafio diário" value="'+
-    daily.current+'" max="'+daily.goal+'"></progress><div class="focus-footer">'+icon('flame',17)+'<span>'+stats.streak+
-    (stats.streak===1?' dia':' dias')+' de sequência</span></div>'+
-    link('desafios',daily.current>=daily.goal?'Ver recompensa':'Ver desafio diário','arrow','btn secondary')+'</section>';
-  const summary='<section class="dashboard-metrics" aria-label="Resumo do desempenho">'+cards.map(([symbol,color,label,value,note,meter])=>
-    '<a href="#/desempenho" class="dashboard-metric">'+badge(symbol,color,19)+'<div><span class="stat-label">'+label+'</span><strong>'+
-    value+'</strong><small>'+note+'</small>'+meter+'</div></a>').join('')+'</section>';
-  const history='<section class="panel dashboard-activity"><div class="section-head"><div><h2>Atividade de estudo</h2>'+
+  const next=recommendation || '<section class="panel editorial-next"><h2>Próxima sessão</h2>'+
+    '<p>Escolha uma disciplina para praticar ou retome uma etapa da jornada.</p>'+link('treino','Começar treino','arrow','btn primary')+'</section>';
+  const dailyPanel='<section class="panel editorial-daily"><div class="editorial-section-head"><h2>Desafio diário</h2>'+
+    badge('target','amber',21)+'</div><p>Acerte '+daily.goal+' questões diferentes.</p><strong>'+daily.current+' de '+daily.goal+' acertos</strong>'+
+    '<progress class="amber" aria-label="Acertos no desafio diário" value="'+daily.current+'" max="'+daily.goal+'"></progress>'+
+    link('desafios',daily.current>=daily.goal?'Ver recompensa':'Abrir desafio')+'</section>';
+  const history='<section class="panel editorial-history"><div class="editorial-section-head"><div><h2>Atividade de estudo</h2>'+
     '<p>Respostas nos últimos sete dias</p></div>'+link('historico','Histórico','clock')+'</div>'+activityWeek(stats.week)+'</section>';
   const awards=stats.achievements.length?'<section class="panel simple-block dashboard-awards"><h2>Conquistas</h2><div class="achievement-list">'+
     stats.achievements.map(achievement).join('')+'</div></section>':'';
-  return '<div class="dashboard">'+heading('Olá, '+name,contest?esc(contest.name):'Sua preparação em um só lugar.',
-    state.ranking.demo?'<span class="pill">'+icon('info',14)+' Demonstração</span>':'')+
-    '<div class="dashboard-columns dashboard-lead">'+hero+focus+'</div>'+summary+
-    '<div class="dashboard-columns"><div class="dashboard-stack">'+recommendation+modesPanel+'</div><aside class="dashboard-stack">'+
-    history+rankingCard()+'</aside></div>'+shortcuts+awards+'</div>';
+  return '<div class="dashboard editorial-home editorial-dashboard">'+editorialHero(user,goal,adventure)+subjectShelf(stats)+
+    resumeExam(assessments)+'<div class="editorial-columns">'+next+dailyPanel+'</div>'+homeMetrics(user,stats,insights)+
+    (state.ranking?'<div class="editorial-columns editorial-columns--balanced">'+history+rankingCard()+'</div>':history)+
+    homeActivity()+homeCommunity(events)+shortcuts+awards+
+    '<footer class="editorial-footer"><span>APROVADOS · Lemos Code</span><a href="#/configuracoes">Configurações</a></footer></div>';
 }
 function activityWeek(week) {
   const peak=Math.max(1,...week.map(day=>day.count));
