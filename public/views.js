@@ -170,7 +170,7 @@ function editorialHero(user, goal, adventure) {
   const personal=Boolean(user);
   return '<section class="editorial-hero'+(personal?' editorial-hero--personal':'')+'"><div class="editorial-hero-copy">'+
     '<p class="editorial-kicker">'+icon(personal?'target':'compass',18)+(personal?(goal?'Seu objetivo':'Painel de estudos'):'Preparação para concursos')+'</p>'+
-    (personal?'<h1>Olá, '+esc(user.name.trim().split(/\s+/)[0])+'.<br> <em>Vamos avançar?</em></h1>':
+    (personal?'<h1>Olá, '+esc(user.name.trim().split(/\s+/)[0])+'.<br> <em>Vamos Aprovar?</em></h1>':
       '<h1>Seu caminho<br> até a <em>posse.</em></h1>')+
     '<p class="editorial-intro">'+(personal?(goal?'<strong>'+esc(goal)+'</strong>':'Escolha seu próximo treino ou retome a jornada de onde parou.'):
       'Pratique com questões comentadas, faça simulados e avance por um mapa de desafios na preparação para o seu concurso.')+'</p>'+
